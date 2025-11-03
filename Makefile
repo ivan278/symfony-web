@@ -1,7 +1,7 @@
-#!/bin/bash
+#/bin/bash
 
-UID = $(shell id -u)
-DOCKER_BE = symfony-app
+UID=$(shell id -u)
+DOCKER_BE = symfony-web-app
 
 help: ## Show this help message
 	@echo 'usage: make [target]'
@@ -39,3 +39,6 @@ composer-install: ## Installs composer dependencies
 
 ssh: ## bash into the be container
 	U_ID=${UID} docker exec -it --user ${UID} ${DOCKER_BE} bash
+
+# Alias para compatibilidad con versiones anteriores
+ssh-be: ssh
